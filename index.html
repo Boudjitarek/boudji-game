@@ -25,7 +25,13 @@
             background: radial-gradient(circle at top right, #0f214d, var(--bg-dark) 65%);
             color: var(--text-main);
             min-height: 100vh;
-            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            flex: 1;
+            padding-bottom: 50px;
         }
 
         header {
@@ -229,6 +235,18 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
+        .translator-badge {
+            display: inline-block;
+            background: rgba(0, 162, 255, 0.15);
+            border: 1px solid var(--ps-blue-glow);
+            color: #7dd3fc;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
         .hero-details h2 {
             font-size: 2rem;
             font-weight: 900;
@@ -245,14 +263,14 @@
 
         .specs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
         }
 
         .spec-box {
             background: rgba(0, 0, 0, 0.35);
-            padding: 12px 16px;
+            padding: 12px 15px;
             border-radius: 12px;
             border-right: 3px solid var(--ps-blue-glow);
         }
@@ -264,28 +282,26 @@
         }
 
         .spec-box strong {
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: #fff;
         }
 
         .action-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 35px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 25px;
         }
 
         .btn-primary {
-            flex: 1;
-            min-width: 200px;
             text-align: center;
             background: linear-gradient(90deg, var(--ps-blue), var(--ps-blue-glow));
             color: white;
             text-decoration: none;
-            padding: 15px 25px;
+            padding: 14px 20px;
             border-radius: 14px;
             font-weight: 900;
-            font-size: 1.05rem;
+            font-size: 1rem;
             transition: 0.3s;
             box-shadow: 0 5px 20px rgba(0, 112, 209, 0.4);
         }
@@ -295,18 +311,34 @@
             box-shadow: 0 8px 25px rgba(0, 162, 255, 0.7);
         }
 
+        .btn-game {
+            text-align: center;
+            background: linear-gradient(90deg, #0d9488, #14b8a6);
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 1rem;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(20, 184, 166, 0.35);
+        }
+
+        .btn-game:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.65);
+        }
+
         .btn-secondary {
-            flex: 1;
-            min-width: 200px;
             text-align: center;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: white;
             text-decoration: none;
-            padding: 15px 25px;
+            padding: 14px 20px;
             border-radius: 14px;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
             transition: 0.3s;
         }
 
@@ -314,8 +346,23 @@
             background: rgba(255, 255, 255, 0.15);
         }
 
+        .thanks-banner {
+            background: linear-gradient(90deg, rgba(0, 112, 209, 0.18), rgba(0, 162, 255, 0.08));
+            border: 1px dashed rgba(0, 162, 255, 0.45);
+            border-radius: 14px;
+            padding: 15px 20px;
+            text-align: center;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .thanks-banner strong {
+            color: #7dd3fc;
+        }
+
         .video-section {
-            margin-top: 35px;
+            margin-top: 30px;
             background: rgba(16, 25, 53, 0.8);
             padding: 25px;
             border-radius: 20px;
@@ -345,58 +392,85 @@
             height: 100%;
             border: 0;
         }
+
+        footer {
+            background: rgba(6, 11, 25, 0.95);
+            border-top: 1px solid rgba(0, 112, 209, 0.25);
+            padding: 25px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: #7dd3fc;
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo-area" onclick="showHome()">
-            <span class="ps-badge">PS4</span>
-            <h1>BouDji Games Ar</h1>
-        </div>
-        <a href="https://t.me" target="_blank" class="telegram-btn">انضم لقناة تيليجرام</a>
-    </header>
+    <div class="main-wrapper">
+        <header>
+            <div class="logo-area" onclick="showHome()">
+                <span class="ps-badge">PS4</span>
+                <h1>BouDji Games Ar</h1>
+            </div>
+            <a href="https://t.me" target="_blank" class="telegram-btn">انضم لقناة تيليجرام</a>
+        </header>
 
-    <div id="homeView">
-        <div class="controls">
-            <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم اللعبة أو رقم CUSA...">
+        <div id="homeView">
+            <div class="controls">
+                <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم اللعبة أو رقم CUSA...">
+            </div>
+            <main class="games-grid" id="gamesGrid"></main>
         </div>
-        <main class="games-grid" id="gamesGrid"></main>
+
+        <div id="gamePage">
+            <button class="back-btn" onclick="showHome()">&#8594; العودة إلى قائمة الألعاب</button>
+            
+            <div class="game-hero">
+                <div class="hero-poster">
+                    <img id="pImage" src="" alt="غلاف اللعبة">
+                </div>
+                <div class="hero-details">
+                    <div class="translator-badge" id="pTranslator"></div>
+                    <h2 id="pTitle"></h2>
+                    <p class="hero-desc" id="pDesc"></p>
+
+                    <div class="specs-grid">
+                        <div class="spec-box"><span>المنصة</span><strong id="pPlatform"></strong></div>
+                        <div class="spec-box"><span>رقم النسخة (CUSA)</span><strong id="pCusa"></strong></div>
+                        <div class="spec-box"><span>حجم ملف التعريب</span><strong id="pSize"></strong></div>
+                        <div class="spec-box"><span>التحديث المتوافق</span><strong id="pUpdate"></strong></div>
+                        <div class="spec-box"><span>نوع التعريب</span><strong id="pStatus"></strong></div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="#" id="pTelegramLink" target="_blank" class="btn-primary">تحميل التعريب (تيليجرام)</a>
+                        <a href="#" id="pGameLink" target="_blank" class="btn-game">تحميل اللعبة كاملة</a>
+                        <a href="#" id="pExtraLink" target="_blank" class="btn-secondary">رابط التحديث / بديل</a>
+                    </div>
+
+                    <div class="thanks-banner">
+                        شكراً لزيارتك موقع <strong>BouDji Games Ar</strong> وتحميلك لأعمالنا! دعمكم واشتراككم في القناة هو الحافز الأكبر لتعريب المزيد من الألعاب.
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-section" id="videoSection">
+                <h3>استعراض التعريب من داخل اللعبة</h3>
+                <div class="video-container">
+                    <iframe id="pYoutube" src="" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div id="gamePage">
-        <button class="back-btn" onclick="showHome()">&#8594; العودة إلى قائمة الألعاب</button>
-        
-        <div class="game-hero">
-            <div class="hero-poster">
-                <img id="pImage" src="" alt="غلاف اللعبة">
-            </div>
-            <div class="hero-details">
-                <h2 id="pTitle"></h2>
-                <p class="hero-desc" id="pDesc"></p>
-
-                <div class="specs-grid">
-                    <div class="spec-box"><span>المنصة</span><strong id="pPlatform"></strong></div>
-                    <div class="spec-box"><span>رقم النسخة (CUSA)</span><strong id="pCusa"></strong></div>
-                    <div class="spec-box"><span>حجم ملف التعريب</span><strong id="pSize"></strong></div>
-                    <div class="spec-box"><span>التحديث المتوافق</span><strong id="pUpdate"></strong></div>
-                    <div class="spec-box"><span>نوع التعريب</span><strong id="pStatus"></strong></div>
-                </div>
-
-                <div class="action-buttons">
-                    <a href="#" id="pTelegramLink" target="_blank" class="btn-primary">تحميل التعريب (تيليجرام)</a>
-                    <a href="#" id="pExtraLink" target="_blank" class="btn-secondary">رابط تحميل إضافي / التحديث</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="video-section" id="videoSection">
-            <h3>استعراض التعريب من داخل اللعبة</h3>
-            <div class="video-container">
-                <iframe id="pYoutube" src="" allowfullscreen></iframe>
-            </div>
-        </div>
-    </div>
+    <footer>
+        <div>تم التعريب والتطوير بواسطة: <strong>BouDji (قناة BouDji Games Ar)</strong></div>
+        <div>شكراً لزيارتكم الموقع وثقتكم بتعريباتنا — نتمنى لكم تجربة لعب ممتعة!</div>
+    </footer>
 
     <script>
         const fallbackSvg = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'%3E%3Crect fill='%23101935' width='300' height='400'/%3E%3Ctext fill='%2300a2ff' font-family='sans-serif' font-size='22' font-weight='bold' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3EPS4 Game Cover%3C/text%3E%3C/svg%3E";
@@ -407,19 +481,22 @@
         const gamesList = [
             {
                 title: "Uncharted: The Nathan Drake Collection",
-                cusa: "CUSA02320",
+                translator: "BouDji",
+                cusa: "CUSA02344",
                 platform: "PS4",
                 status: "تعريب كامل",
-                size: "1.6 GB",
-                update: "v1.03",
-                image: https://ibb.co/LD1Q67C1,
+                size: "1.2 GB",
+                update: "v1.02",
+                image: fallbackSvg,
                 description: "تعريب احترافي لثلاثية أنشارتد الشهيرة، يشمل ترجمة القوائم والحوارات والملفات الصوتية بدقة عالية. يتم تثبيت ملف التعريب مباشرة فوق اللعبة.",
-                telegramLink: "https://t.me/BouDji_games_ar/82",
-                extraLink: "https://www.mediafire.com/file/00qlju40jkgwrrv/Ar_By_BouDji-CUSA02320_00-UNCHARTEDTRILOGY-A0103-V0100.rar/file",
-                youtubeId: "https://youtu.be/4nqDDqefI-s?feature=shared"
+                telegramLink: "https://t.me",
+                gameLink: "https://t.me",
+                extraLink: "https://t.me",
+                youtubeId: "dQw4w9WgXcQ"
             },
             {
                 title: "Sherlock Holmes: Crimes & Punishments",
+                translator: "BouDji",
                 cusa: "CUSA00460",
                 platform: "PS4",
                 status: "قوائم وحوارات",
@@ -428,11 +505,13 @@
                 image: fallbackSvg,
                 description: "عش تجربة التحقيق مع شيرلوك هولمز باللغة العربية الكاملة، مع تعريب جميع الأدلة والمذكرات والحوارات.",
                 telegramLink: "https://t.me",
+                gameLink: "https://t.me",
                 extraLink: "",
                 youtubeId: ""
             },
             {
                 title: "Styx: Master of Shadows",
+                translator: "BouDji",
                 cusa: "CUSA01052",
                 platform: "PS4",
                 status: "تعريب كامل",
@@ -441,11 +520,13 @@
                 image: fallbackSvg,
                 description: "لعبة التسلل والمغامرات Styx معربة بالكامل، متوافقة مع النسخة الأوروبية.",
                 telegramLink: "https://t.me",
+                gameLink: "",
                 extraLink: "",
                 youtubeId: ""
             },
             {
                 title: "Necromunda: Hired Gun",
+                translator: "BouDji",
                 cusa: "CUSA26143",
                 platform: "PS4",
                 status: "قوائم وحوارات",
@@ -454,11 +535,13 @@
                 image: fallbackSvg,
                 description: "يعمل التعريب على جميع التحديثات المعدلة بترجمة شاملة للقوائم والحوارات.",
                 telegramLink: "https://t.me",
+                gameLink: "",
                 extraLink: "",
                 youtubeId: ""
             },
             {
                 title: "Chronos: Before the Ashes",
+                translator: "BouDji",
                 cusa: "CUSA17369",
                 platform: "PS4",
                 status: "تعريب كامل",
@@ -467,11 +550,13 @@
                 image: fallbackSvg,
                 description: "نسخة مدمجة بالتعريب الكامل وجاهزة للتثبيت المباشر.",
                 telegramLink: "https://t.me",
+                gameLink: "",
                 extraLink: "",
                 youtubeId: ""
             },
             {
                 title: "Vampire: The Masquerade - Swansong",
+                translator: "BouDji",
                 cusa: "CUSA25433",
                 platform: "PS4",
                 status: "حوارات وقوائم",
@@ -480,6 +565,7 @@
                 image: fallbackSvg,
                 description: "تعريب شامل للحوارات والمستندات والقوائم، يتطلب تحديث 1.04.",
                 telegramLink: "https://t.me",
+                gameLink: "",
                 extraLink: "",
                 youtubeId: ""
             }
@@ -516,6 +602,7 @@
             pImg.src = game.image || fallbackSvg;
             pImg.onerror = function() { this.src = fallbackSvg; };
 
+            document.getElementById('pTranslator').innerText = "تعريب: " + (game.translator || "BouDji");
             document.getElementById('pTitle').innerText = game.title;
             document.getElementById('pDesc').innerText = game.description;
             document.getElementById('pPlatform').innerText = game.platform;
@@ -524,6 +611,14 @@
             document.getElementById('pUpdate').innerText = game.update;
             document.getElementById('pStatus').innerText = game.status;
             document.getElementById('pTelegramLink').href = game.telegramLink;
+
+            const gameBtn = document.getElementById('pGameLink');
+            if (game.gameLink && game.gameLink.trim() !== "") {
+                gameBtn.style.display = 'inline-block';
+                gameBtn.href = game.gameLink;
+            } else {
+                gameBtn.style.display = 'none';
+            }
 
             const extraBtn = document.getElementById('pExtraLink');
             if (game.extraLink && game.extraLink.trim() !== "") {
