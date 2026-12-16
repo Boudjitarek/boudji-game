@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BouDji Games Ar | مكتبة تعريبات بلايستيشن</title>
-    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
             --ps-blue: #0070d1;
@@ -19,7 +18,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Cairo', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
         }
 
         body {
@@ -82,7 +81,6 @@
 
         .telegram-btn:hover { transform: translateY(-2px); }
 
-        /* واجهة المكتبة الرئيسية */
         .controls {
             max-width: 1200px;
             margin: 30px auto;
@@ -136,6 +134,9 @@
             width: 100%;
             aspect-ratio: 3/4;
             background: #0a0f24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .card-img-wrapper img {
@@ -171,9 +172,6 @@
         .card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .card-cusa { font-size: 0.85rem; color: var(--text-muted); }
 
-        /* ========================================= */
-        /* صفحة تفاصيل اللعبة المستقلة (PS5 Store Style) */
-        /* ========================================= */
         #gamePage {
             display: none;
             max-width: 1100px;
@@ -332,7 +330,7 @@
 
         .video-container {
             position: relative;
-            padding-bottom: 56.25%; /* نسبة 16:9 */
+            padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
             border-radius: 14px;
@@ -347,7 +345,7 @@
             height: 100%;
             border: 0;
         }
-       </style>
+    </style>
 </head>
 <body>
 
@@ -359,7 +357,6 @@
         <a href="https://t.me" target="_blank" class="telegram-btn">انضم لقناة تيليجرام</a>
     </header>
 
-    <!-- الواجهة الرئيسية (قائمة الألعاب) -->
     <div id="homeView">
         <div class="controls">
             <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم اللعبة أو رقم CUSA...">
@@ -367,7 +364,6 @@
         <main class="games-grid" id="gamesGrid"></main>
     </div>
 
-    <!-- صفحة تفاصيل اللعبة المستقلة -->
     <div id="gamePage">
         <button class="back-btn" onclick="showHome()">&#8594; العودة إلى قائمة الألعاب</button>
         
@@ -403,8 +399,8 @@
     </div>
 
     <script>
+        const fallbackSvg = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400' viewBox='0 0 300 400'%3E%3Crect fill='%23101935' width='300' height='400'/%3E%3Ctext fill='%2300a2ff' font-family='sans-serif' font-size='22' font-weight='bold' x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle'%3EPS4 Game Cover%3C/text%3E%3C/svg%3E";
 
-    <script>
         // ==========================================
         // بيانات الألعاب - عدّل هنا لإضافة ألعابك وتفاصيلها
         // ==========================================
@@ -416,7 +412,7 @@
                 status: "تعريب كامل",
                 size: "1.2 GB",
                 update: "v1.02",
-                image: "https://placeholder.com",
+                image: fallbackSvg,
                 description: "تعريب احترافي لثلاثية أنشارتد الشهيرة، يشمل ترجمة القوائم والحوارات والملفات الصوتية بدقة عالية. يتم تثبيت ملف التعريب مباشرة فوق اللعبة.",
                 telegramLink: "https://t.me",
                 extraLink: "https://t.me",
@@ -429,7 +425,7 @@
                 status: "قوائم وحوارات",
                 size: "450 MB",
                 update: "v1.00",
-                image: "https://placeholder.com",
+                image: fallbackSvg,
                 description: "عش تجربة التحقيق مع شيرلوك هولمز باللغة العربية الكاملة، مع تعريب جميع الأدلة والمذكرات والحوارات.",
                 telegramLink: "https://t.me",
                 extraLink: "",
@@ -442,8 +438,47 @@
                 status: "تعريب كامل",
                 size: "320 MB",
                 update: "v1.01",
-                image: "https://placeholder.com",
+                image: fallbackSvg,
                 description: "لعبة التسلل والمغامرات Styx معربة بالكامل، متوافقة مع النسخة الأوروبية.",
+                telegramLink: "https://t.me",
+                extraLink: "",
+                youtubeId: ""
+            },
+            {
+                title: "Necromunda: Hired Gun",
+                cusa: "CUSA26143",
+                platform: "PS4",
+                status: "قوائم وحوارات",
+                size: "510 MB",
+                update: "v1.06",
+                image: fallbackSvg,
+                description: "يعمل التعريب على جميع التحديثات المعدلة بترجمة شاملة للقوائم والحوارات.",
+                telegramLink: "https://t.me",
+                extraLink: "",
+                youtubeId: ""
+            },
+            {
+                title: "Chronos: Before the Ashes",
+                cusa: "CUSA17369",
+                platform: "PS4",
+                status: "تعريب كامل",
+                size: "280 MB",
+                update: "v1.00",
+                image: fallbackSvg,
+                description: "نسخة مدمجة بالتعريب الكامل وجاهزة للتثبيت المباشر.",
+                telegramLink: "https://t.me",
+                extraLink: "",
+                youtubeId: ""
+            },
+            {
+                title: "Vampire: The Masquerade - Swansong",
+                cusa: "CUSA25433",
+                platform: "PS4",
+                status: "حوارات وقوائم",
+                size: "640 MB",
+                update: "v1.04",
+                image: fallbackSvg,
+                description: "تعريب شامل للحوارات والمستندات والقوائم، يتطلب تحديث 1.04.",
                 telegramLink: "https://t.me",
                 extraLink: "",
                 youtubeId: ""
@@ -464,7 +499,7 @@
                     <div class="card-img-wrapper">
                         <span class="platform-tag">${game.platform}</span>
                         <span class="status-tag">${game.status}</span>
-                        <img src="${game.image}" alt="${game.title}">
+                        <img src="${game.image || fallbackSvg}" alt="${game.title}" onerror="this.src=fallbackSvg">
                     </div>
                     <div class="card-info">
                         <div class="card-title" title="${game.title}">${game.title}</div>
@@ -477,7 +512,10 @@
         }
 
         function openGamePage(game) {
-            document.getElementById('pImage').src = game.image;
+            const pImg = document.getElementById('pImage');
+            pImg.src = game.image || fallbackSvg;
+            pImg.onerror = function() { this.src = fallbackSvg; };
+
             document.getElementById('pTitle').innerText = game.title;
             document.getElementById('pDesc').innerText = game.description;
             document.getElementById('pPlatform').innerText = game.platform;
@@ -499,7 +537,7 @@
             const ytFrame = document.getElementById('pYoutube');
             if (game.youtubeId && game.youtubeId.trim() !== "") {
                 videoSec.style.display = 'block';
-                ytFrame.src = `https://youtube.com{game.youtubeId}`;
+                ytFrame.src = `https://www.youtube.com/embed/${game.youtubeId}`;
             } else {
                 videoSec.style.display = 'none';
                 ytFrame.src = "";
