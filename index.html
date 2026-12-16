@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BouDji Games Ar | مكتبة تعريبات بلايستيشن</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --ps-blue: #0070d1;
+            --ps-blue-glow: #00a2ff;
+            --bg-dark: #060b19;
+            --card-bg: #101935;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top right, #0f214d, var(--bg-dark) 60%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: rgba(6, 11, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 112, 209, 0.3);
+            padding: 20px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ps-badge {
+            background: var(--ps-blue);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 112, 209, 0.6);
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #fff, #7dd3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .telegram-btn {
+            background: #229ED9;
+            color: white;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(34, 158, 217, 0.4);
+        }
+
+        .telegram-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 158, 217, 0.7);
+        }
+
+        .controls {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(16, 25, 53, 0.8);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--ps-blue-glow);
+            box-shadow: 0 0 20px rgba(0, 162, 255, 0.3);
+        }
+
+        .games-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--ps-blue-glow);
+            box-shadow: 0 15px 35px rgba(0, 112, 209, 0.45);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: #0a0f24;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .game-card:hover .card-img-wrapper img {
+            transform: scale(1.07);
+        }
+
+        .platform-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid var(--ps-blue-glow);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-tag {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: var(--ps-blue);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-cusa {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #131e42, #090e21);
+            border: 1px solid var(--ps-blue-glow);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0, 112, 209, 0.5);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover { color: white; }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #7dd3fc;
+        }
+
+        .modal-details {
+            list-style: none;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .modal-details li span {
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(90deg, var(--ps-blue), var(--ps-blue-glow));
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 112, 209, 0.5);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 162, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <span class="ps-badge">PS4</span>
+            <h1>BouDji Games Ar</h1>
+        </div>
+        <a href="https://t.me" target="_blank" class="telegram-btn">انضم لقناة تيليجرام</a>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم اللعبة أو رقم CUSA...">
+    </div>
+
+    <main class="games-grid" id="gamesGrid"></main>
+
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title" id="mTitle"></h2>
+            <ul class="modal-details">
+                <li><span>المنصة:</span> <strong id="mPlatform"></strong></li>
+                <li><span>رقم النسخة (CUSA):</span> <strong id="mCusa"></strong></li>
+                <li><span>نوع التعريب:</span> <strong id="mStatus"></strong></li>
+                <li><span>ملاحظات التثبيت:</span> <strong id="mNotes"></strong></li>
+            </ul>
+            <a href="#" id="mLink" target="_blank" class="download-btn">الانتقال للتحميل من تيليجرام</a>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // هنا تضع ألعابك! لإضافة لعبة جديدة انسخ من { إلى }, وألصقها
+        // ==========================================
+        const gamesList = [
+            {
+                title: "Uncharted: The Nathan Drake Collection",
+                cusa: "CUSA02344",
+                platform: "PS4",
+                status: "تعريب كامل",
+                image: "https://placeholder.com",
+                notes: "يدعم التحديث الأخير، يتم التثبيت كملف PKG مباشر.",
+                telegramLink: "https://t.me"
+            },
+            {
+                title: "Sherlock Holmes: Crimes & Punishments",
+                cusa: "CUSA00460",
+                platform: "PS4",
+                status: "قوائم وحوارات",
+                image: "https://placeholder.com",
+                notes: "متوافق مع النسخة الأوروبية.",
+                telegramLink: "https://t.me"
+            },
+            {
+                title: "Styx: Master of Shadows",
+                cusa: "CUSA01052",
+                platform: "PS4",
+                status: "تعريب كامل",
+                image: "https://placeholder.com",
+                notes: "تثبيت ملف التحديث المعرب فوق اللعبة الأصلية.",
+                telegramLink: "https://t.me"
+            },
+            {
+                title: "Necromunda: Hired Gun",
+                cusa: "CUSA26143",
+                platform: "PS4",
+                status: "قوائم وحوارات",
+                image: "https://placeholder.com",
+                notes: "يعمل على جميع التحديثات المعدلة.",
+                telegramLink: "https://t.me"
+            },
+            {
+                title: "Chronos: Before the Ashes",
+                cusa: "CUSA17369",
+                platform: "PS4",
+                status: "تعريب كامل",
+                image: "https://placeholder.com",
+                notes: "نسخة مدمجة بالتعريب.",
+                telegramLink: "https://t.me"
+            },
+            {
+                title: "Vampire: The Masquerade - Swansong",
+                cusa: "CUSA25433",
+                platform: "PS4",
+                status: "حوارات وقوائم",
+                image: "https://placeholder.com",
+                notes: "يتطلب تحديث 1.04.",
+                telegramLink: "https://t.me"
+            }
+        ];
+
+        const grid = document.getElementById('gamesGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        function renderGames(games) {
+            grid.innerHTML = '';
+            games.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <span class="platform-tag">${game.platform}</span>
+                        <span class="status-tag">${game.status}</span>
+                        <img src="${game.image}" alt="${game.title}">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title" title="${game.title}">${game.title}</div>
+                        <div class="card-cusa">${game.cusa}</div>
+                    </div>
+                `;
+                card.onclick = () => openModal(game);
+                grid.appendChild(card);
+            });
+        }
+
+        function openModal(game) {
+            document.getElementById('mTitle').innerText = game.title;
+            document.getElementById('mPlatform').innerText = game.platform;
+            document.getElementById('mCusa').innerText = game.cusa;
+            document.getElementById('mStatus').innerText = game.status;
+            document.getElementById('mNotes').innerText = game.notes;
+            document.getElementById('mLink').href = game.telegramLink;
+            document.getElementById('gameModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('gameModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('gameModal');
+            if (event.target === modal) closeModal();
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = gamesList.filter(g => 
+                g.title.toLowerCase().includes(term) || 
+                g.cusa.toLowerCase().includes(term)
+            );
+            renderGames(filtered);
+        });
+
+        renderGames(gamesList);
+    </script>
+</body>
+</html>
