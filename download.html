@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجهيز رابط التحميل | BouDji Games Ar</title>
+    <style>
+        :root {
+            --ps-blue: #0070d1;
+            --ps-blue-glow: #00a2ff;
+            --bg-dark: #060b19;
+            --card-bg: #101935;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 162, 255, 0.25);
+            border-radius: 14px;
+            padding: 30px 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 112, 209, 0.2);
+        }
+        .brand-title {
+            color: var(--ps-blue-glow);
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+        .ad-box {
+            background-color: var(--bg-dark);
+            border: 1px dashed rgba(148, 163, 184, 0.3);
+            margin: 18px auto;
+            padding: 10px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .timer-circle {
+            font-size: 42px;
+            font-weight: bold;
+            color: var(--ps-blue-glow);
+            text-shadow: 0 0 15px rgba(0, 162, 255, 0.5);
+            margin: 20px 0;
+        }
+        .download-btn {
+            display: none;
+            background: linear-gradient(135deg, var(--ps-blue), var(--ps-blue-glow));
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0, 112, 209, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 162, 255, 0.6);
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="brand-title">BouDji Games Ar</div>
+        <h2 style="margin: 5px 0 10px;">جاري فحص وتجهيز رابط التعريب...</h2>
+        <p style="color: var(--text-muted); margin-top: 0;">يرجى الانتظار 10 ثوانٍ ليظهر رابط MediaFire المباشر</p>
+
+        <!-- مكان الإعلان العلوي -->
+        <div class="ad-box" id="top-ad">
+            <!-- ضع كود إعلان البنر الأول (من Monetag أو Adsterra) هنا -->
+            <script>
+  atOptions = {
+    'key' : '57a9c70fb058ea3c0165859ffbd06572',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/57a9c70fb058ea3c0165859ffbd06572"></script>
+        </div>
+
+        <!-- العداد التنازلي -->
+        <div class="timer-circle" id="timer-box">10</div>
+
+        <!-- زر التحميل النهائي -->
+        <a href="#" id="final-link" class="download-btn" rel="nofollow">اضغط هنا للانتقال إلى MediaFire</a>
+
+        <!-- مكان الإعلان السفلي -->
+        <div class="ad-box" id="bottom-ad">
+            <!-- ضع كود إعلان البنر الثاني (من Monetag أو Adsterra) هنا -->
+            <script>
+  atOptions = {
+    'key' : '57a9c70fb058ea3c0165859ffbd06572',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/57a9c70fb058ea3c0165859ffbd06572"></script>
+        </div>
+
+        <a href="index.html" class="back-link">← العودة إلى الصفحة الرئيسية</a>
+    </div>
+
+    <!-- ضع كود إعلان Popunder أو Social Bar هنا قبل الوسم script -->
+<script data-cfasync="false" src="https://bellnewyork.org/14/64e2fb78ae4d9344888344a1cdc3f8f9"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUrl = urlParams.get('url');
+        
+        // استبدل النص التالي بالرابط المباشر (Direct Link) الذي نسخته من لوحة الإعلانات
+        const directAdLink = "https://ardance.org/4/8c0e7272b95620eafad06e6244393a09"; 
+        
+        let timeLeft = 10;
+        const timerBox = document.getElementById('timer-box');
+        const finalLink = document.getElementById('final-link');
+
+        if (!targetUrl) {
+            timerBox.style.fontSize = "18px";
+            timerBox.style.color = "#ef4444";
+            timerBox.innerText = "خطأ: رابط التحميل غير موجود!";
+        } else {
+            const countdown = setInterval(() => {
+                timeLeft--;
+                timerBox.innerText = timeLeft;
+
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    timerBox.style.display = 'none';
+                    finalLink.href = targetUrl;
+                    finalLink.target = "_blank";
+                    finalLink.style.display = 'inline-block';
+                }
+            }, 1000);
+        }
+
+        // تفعيل الربح من الرابط المباشر عند الضغط على زر التحميل
+        finalLink.addEventListener('click', function() {
+            if (directAdLink !== "ضع_الرابط_المباشر_هنا" && directAdLink.trim() !== "") {
+                setTimeout(() => {
+                    window.location.href = directAdLink;
+                }, 300);
+            }
+        });
+    </script>
+
+</body>
+</html>
