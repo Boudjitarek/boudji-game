@@ -1177,9 +1177,10 @@
         }
 
         function showHome() {
-            document.getElementById('pYoutube').src = "";
             gamePage.style.display = 'none';
             homeView.style.display = 'block';
+            document.getElementById('pYoutube').src = "";
+            window.history.replaceState({}, '', window.location.pathname);
         }
         function copyPassword() {
             const passText = document.getElementById('pPassword').innerText;
