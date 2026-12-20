@@ -638,6 +638,20 @@
         .stars-interactive { display: inline-flex; direction: ltr; gap: 4px; font-size: 1.3rem; cursor: pointer; }
         .stars-interactive span { color: #475569; transition: transform 0.2s, color 0.2s; }
         .stars-interactive span:hover, .stars-interactive span.selected { color: #fbbf24; transform: scale(1.15); }
+                .card-rating-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fbbf24;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            z-index: 4;
+            backdrop-filter: blur(4px);
+        }
     </style>
 </head>
 <body>
@@ -1079,6 +1093,7 @@
                         ${isNew ? '<span class="new-badge">جديد</span>' : ''}
                         <span class="status-tag">${game.status}</span>
                         <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite(event, '${game.cusa}')" title="إضافة للمفضلة">♥</button>
+                        <span class="card-rating-badge" id="card-rate-${game.cusa}">★ --</span>
                         <img src="${game.image || fallbackSvg}" alt="${game.title}" onerror="this.src=fallbackSvg">
                     </div>
                     <div class="card-info">
@@ -1203,6 +1218,7 @@
                 return matchesSearch && g.status.includes(currentFilter);
             });
             renderGames(filtered);
+                        loadAllCardRatings();
         }
 
         window.onscroll = function() {
@@ -1218,6 +1234,24 @@
 
         updateCounters();
         renderGames(gamesList);
+                async function loadAllCardRatings() {
+            try {
+                const res = await fetch(FIREBASE_DB_URL + "/ratings.json");
+                const allRatings = await res.json();
+                if (!allRatings) return;
+
+                Object.keys(allRatings).forEach(cusa => {
+                    const badge = document.getElementById('card-rate-' + cusa);
+                    const data = allRatings[cusa];
+                    if (badge && data && data.count > 0) {
+                        const avg = (data.total / data.count).toFixed(1);
+                        badge.innerText = "★ " + avg;
+                    }
+                });
+            } catch (e) {}
+        }
+
+        loadAllCardRatings();
                 const urlParams = new URLSearchParams(window.location.search);
         const sharedGameCusa = urlParams.get('game');
         if (sharedGameCusa) {
