@@ -509,11 +509,21 @@
             transform: translateY(-4px);
             background: var(--ps-blue-glow);
         }
-                /* هوية PS5 البيضاء المضيئة لصفحة اللعبة */
+                /* هوية PS5 الرمادية الفخمة (Space Gray) */
         #gamePage.ps5-theme .game-hero {
-            background: linear-gradient(145deg, rgba(248, 250, 252, 0.96), rgba(226, 232, 240, 0.96));
-            border-color: #ffffff;
-            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.18);
+            background: linear-gradient(145deg, #27272a, #18181b);
+            border: 1px solid #a1a1aa;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.12);
+        }
+
+        #gamePage.ps5-theme .hero-details h2 { color: #ffffff; }
+        #gamePage.ps5-theme .hero-desc { color: #d4d4d8; }
+        #gamePage.ps5-theme .spec-box { background: rgba(0, 0, 0, 0.45); border-right-color: #e4e4e7; }
+        #gamePage.ps5-theme .spec-box span { color: #a1a1aa; }
+        #gamePage.ps5-theme .spec-box strong { color: #ffffff; }
+        #gamePage.ps5-theme .video-section { background: #18181b; border-color: #52525b; }
+        #gamePage.ps5-theme .video-section h3 { color: #e4e4e7; }
+        #gamePage.ps5-theme .btn-secondary { background: rgba(255, 255, 255, 0.12); color: #ffffff; border-color: rgba(255, 255, 255, 0.25); }
         }
 
         #gamePage.ps5-theme .hero-details h2 { color: #060b19; }
