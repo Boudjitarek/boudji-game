@@ -509,6 +509,28 @@
             transform: translateY(-4px);
             background: var(--ps-blue-glow);
         }
+                /* هوية PS5 البيضاء المضيئة لصفحة اللعبة */
+        #gamePage.ps5-theme .game-hero {
+            background: linear-gradient(145deg, rgba(248, 250, 252, 0.96), rgba(226, 232, 240, 0.96));
+            border-color: #ffffff;
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.18);
+        }
+
+        #gamePage.ps5-theme .hero-details h2 { color: #060b19; }
+        #gamePage.ps5-theme .hero-desc { color: #334155; }
+        #gamePage.ps5-theme .spec-box { background: rgba(15, 23, 42, 0.06); border-right-color: #0070d1; }
+        #gamePage.ps5-theme .spec-box span { color: #475569; }
+        #gamePage.ps5-theme .spec-box strong { color: #0f172a; }
+        #gamePage.ps5-theme .video-section { background: rgba(248, 250, 252, 0.95); border-color: #ffffff; }
+        #gamePage.ps5-theme .video-section h3 { color: #0070d1; }
+        #gamePage.ps5-theme .btn-secondary { background: rgba(15, 23, 42, 0.1); color: #0f172a; border-color: rgba(15, 23, 42, 0.2); }
+
+        .platform-tag.ps5-badge-card {
+            background: #ffffff;
+            color: #060b19;
+            border-color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+        }
     </style>
 </head>
 <body>
@@ -722,7 +744,7 @@
                 title: "Metro Exodus",
                 translator: "Arabic in View",
                 cusa: "CUSA11407",
-                platform: "PS4",
+                platform: "PS5",
                 status: "تعريب كامل",
                 size: "18.14 GB",
                 update: "v1.08",
@@ -842,7 +864,7 @@
             document.getElementById('count-sub').innerText = gamesList.filter(g => g.status.includes('قوائم وحوارات')).length;
         }
 
-        function renderGames(games) {
+                function renderGames(games) {
             grid.innerHTML = '';
             
             if (games.length === 0) {
@@ -858,11 +880,12 @@
 
             games.forEach((game, index) => {
                 const isNew = (index === 0 || index === 1) && currentFilter === 'all' && searchInput.value === '';
+                const isPs5 = game.platform.toUpperCase() === 'PS5';
                 const card = document.createElement('div');
                 card.className = 'game-card';
                 card.innerHTML = `
                     <div class="card-img-wrapper">
-                        <span class="platform-tag">${game.platform}</span>
+                        <span class="platform-tag ${isPs5 ? 'ps5-badge-card' : ''}">${game.platform}</span>
                         ${isNew ? '<span class="new-badge">جديد</span>' : ''}
                         <span class="status-tag">${game.status}</span>
                         <img src="${game.image || fallbackSvg}" alt="${game.title}" onerror="this.src=fallbackSvg">
@@ -878,6 +901,12 @@
         }
 
         function openGamePage(game) {
+            if (game.platform.toUpperCase() === 'PS5') {
+                gamePage.classList.add('ps5-theme');
+            } else {
+                gamePage.classList.remove('ps5-theme');
+            }
+
             const pImg = document.getElementById('pImage');
             pImg.src = game.image || fallbackSvg;
             pImg.onerror = function() { this.src = fallbackSvg; };
@@ -907,18 +936,20 @@
             } else {
                 extraBtn.style.display = 'none';
             }
-const passBox = document.getElementById('passBox');
+
+            const passBox = document.getElementById('passBox');
             if (game.password && game.password.trim() !== "") {
                 passBox.style.display = 'block';
                 document.getElementById('pPassword').innerText = game.password;
             } else {
                 passBox.style.display = 'none';
             }
+
             const videoSec = document.getElementById('videoSection');
             const ytFrame = document.getElementById('pYoutube');
             if (game.youtubeId && game.youtubeId.trim() !== "") {
                 videoSec.style.display = 'block';
-                ytFrame.src = `https://www.youtube.com/embed/${game.youtubeId}`;
+                ytFrame.src = "https://www.youtube." + "com/embed/" + game.youtubeId;
             } else {
                 videoSec.style.display = 'none';
                 ytFrame.src = "";
