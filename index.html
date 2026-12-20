@@ -409,6 +409,106 @@
         footer strong {
             color: #7dd3fc;
         }
+                .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .filter-btn {
+            background: rgba(16, 25, 53, 0.85);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--ps-blue-glow);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: var(--ps-blue);
+            color: #ffffff;
+            border-color: var(--ps-blue-glow);
+            box-shadow: 0 0 18px rgba(0, 112, 209, 0.6);
+        }
+
+        .count-badge {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            color: #7dd3fc;
+        }
+
+        .filter-btn.active .count-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(90deg, #ef4444, #f97316);
+            color: white;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 900;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(16, 25, 53, 0.5);
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        #scrollTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--ps-blue);
+            color: white;
+            border: 2px solid var(--ps-blue-glow);
+            font-size: 1.4rem;
+            font-weight: 900;
+            cursor: pointer;
+            z-index: 99;
+            box-shadow: 0 5px 20px rgba(0, 112, 209, 0.6);
+            transition: 0.3s;
+        }
+
+        #scrollTopBtn:hover {
+            transform: translateY(-4px);
+            background: var(--ps-blue-glow);
+        }
     </style>
 </head>
 <body>
@@ -417,6 +517,7 @@
         <header>
             <div class="logo-area" onclick="showHome()">
                 <span class="ps-badge">PS4</span>
+                <span class="ps-badge" style="background: #ffffff; color: #060b19; box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);">PS5</span>
                 <h1>BouDji Games Ar</h1>
             </div>
             <a href="https://t.me/BouDji_games_ar" target="_blank" class="telegram-btn">انضم لقناة تيليجرام</a>
@@ -425,6 +526,13 @@
         <div id="homeView">
             <div class="controls">
                 <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم اللعبة أو رقم CUSA...">
+                <div class="filter-buttons">
+                <button class="filter-btn active" onclick="setFilter('all', this)">الكل <span class="count-badge" id="count-all">0</span></button>
+                <button class="filter-btn" onclick="setFilter('PS4', this)">ألعاب PS4 <span class="count-badge" id="count-ps4">0</span></button>
+                <button class="filter-btn" onclick="setFilter('PS5', this)">ألعاب PS5 <span class="count-badge" id="count-ps5">0</span></button>
+                <button class="filter-btn" onclick="setFilter('تعريب كامل', this)">تعريب كامل <span class="count-badge" id="count-full">0</span></button>
+                <button class="filter-btn" onclick="setFilter('قوائم وحوارات', this)">قوائم وحوارات <span class="count-badge" id="count-sub">0</span></button>
+            </div>
             </div>
             <main class="games-grid" id="gamesGrid"></main>
         </div>
@@ -724,14 +832,38 @@
         const grid = document.getElementById('gamesGrid');
         const searchInput = document.getElementById('searchInput');
 
+        let currentFilter = 'all';
+
+        function updateCounters() {
+            document.getElementById('count-all').innerText = gamesList.length;
+            document.getElementById('count-ps4').innerText = gamesList.filter(g => g.platform.toUpperCase() === 'PS4').length;
+            document.getElementById('count-ps5').innerText = gamesList.filter(g => g.platform.toUpperCase() === 'PS5').length;
+            document.getElementById('count-full').innerText = gamesList.filter(g => g.status.includes('تعريب كامل')).length;
+            document.getElementById('count-sub').innerText = gamesList.filter(g => g.status.includes('قوائم وحوارات')).length;
+        }
+
         function renderGames(games) {
             grid.innerHTML = '';
-            games.forEach(game => {
+            
+            if (games.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h3 style="color: #7dd3fc; margin-bottom: 10px;">لا توجد ألعاب مطابقة لبحثك حالياً</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">جرب البحث باسم آخر أو استعرض جميع التعريبات المتوفرة.</p>
+                        <button class="filter-btn active" onclick="resetAll()">عرض جميع الألعاب</button>
+                    </div>
+                `;
+                return;
+            }
+
+            games.forEach((game, index) => {
+                const isNew = (index === 0 || index === 1) && currentFilter === 'all' && searchInput.value === '';
                 const card = document.createElement('div');
                 card.className = 'game-card';
                 card.innerHTML = `
                     <div class="card-img-wrapper">
                         <span class="platform-tag">${game.platform}</span>
+                        ${isNew ? '<span class="new-badge">جديد</span>' : ''}
                         <span class="status-tag">${game.status}</span>
                         <img src="${game.image || fallbackSvg}" alt="${game.title}" onerror="this.src=fallbackSvg">
                     </div>
@@ -818,17 +950,47 @@ const passBox = document.getElementById('passBox');
             }, 2000);
         }
 
-        searchInput.addEventListener('input', (e) => {
-            const term = e.target.value.toLowerCase();
-            const filtered = gamesList.filter(g => 
-                g.title.toLowerCase().includes(term) || 
-                g.cusa.toLowerCase().includes(term)
-            );
-            renderGames(filtered);
-        });
+        function setFilter(filterValue, btnElement) {
+            currentFilter = filterValue;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            applyFilters();
+        }
 
+        function resetAll() {
+            searchInput.value = '';
+            const allBtn = document.querySelector('.filter-btn');
+            setFilter('all', allBtn);
+        }
+        
+        function applyFilters() {
+            const term = searchInput.value.toLowerCase();
+            const filtered = gamesList.filter(g => {
+                const matchesSearch = g.title.toLowerCase().includes(term) || g.cusa.toLowerCase().includes(term);
+                if (currentFilter === 'all') return matchesSearch;
+                if (currentFilter === 'PS4' || currentFilter === 'PS5') {
+                    return matchesSearch && g.platform.toUpperCase() === currentFilter;
+                }
+                return matchesSearch && g.status.includes(currentFilter);
+            });
+            renderGames(filtered);
+        }
+
+        window.onscroll = function() {
+            const scrollBtn = document.getElementById('scrollTopBtn');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollBtn.style.display = "block";
+            } else {
+                scrollBtn.style.display = "none";
+            }
+        };
+
+        searchInput.addEventListener('input', applyFilters);
+
+        updateCounters();
         renderGames(gamesList);
     </script>
     <script data-cfasync="false" src="https://bellnewyork.org/14/64e2fb78ae4d9344888344a1cdc3f8f9"></script>
+     <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="العودة للأعلى">↑</button>
 </body>
 </html>
