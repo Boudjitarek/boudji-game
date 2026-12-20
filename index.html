@@ -531,6 +531,97 @@
             border-color: #ffffff;
             box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
         }
+                /* أزرار التواصل وطلبات التعريب */
+        .social-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .request-btn {
+            background: rgba(0, 112, 209, 0.2);
+            border: 1px solid var(--ps-blue-glow);
+            color: #7dd3fc;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .request-btn:hover {
+            background: var(--ps-blue);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 162, 255, 0.5);
+        }
+
+        .yt-icon {
+            background: #ff0000;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
+        }
+
+        .yt-icon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255, 0, 0, 0.6);
+        }
+
+        /* نافذة الطلبات المنبثقة */
+        .req-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .req-modal-content {
+            background: linear-gradient(145deg, #131e42, #090e21);
+            border: 1px solid var(--ps-blue-glow);
+            border-radius: 20px;
+            max-width: 450px;
+            width: 100%;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 0 35px rgba(0, 112, 209, 0.5);
+        }
+
+        .close-req {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .close-req:hover { color: #ffffff; }
+
+        .req-input {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(0, 0, 0, 0.4);
+            color: #ffffff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .req-input:focus { border-color: var(--ps-blue-glow); }
     </style>
 </head>
 <body>
@@ -542,7 +633,11 @@
                 <span class="ps-badge" style="background: #ffffff; color: #060b19; box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);">PS5</span>
                 <h1>BouDji Games Ar</h1>
             </div>
-            <a href="https://t.me/BouDji_games_ar" target="_blank" class="telegram-btn">انضم لقناة تيليجرام</a>
+                    <div class="social-header">
+            <button onclick="openRequestModal()" class="request-btn">🎮 اطلب تعريب لعبة</button>
+            <a href="https://youtube.com/@boudji3608?si=5AzdAmy_NhBY56IR" target="_blank" class="social-icon yt-icon" title="قناتنا على يوتيوب">يوتيوب</a>
+            <a href="https://t.me/BouDji_games_ar" target="_blank" class="telegram-btn">تيليجرام</a>
+        </div>
         </header>
 
         <div id="homeView">
@@ -1020,8 +1115,45 @@
 
         updateCounters();
         renderGames(gamesList);
+                function openRequestModal() {
+            document.getElementById('requestModal').style.display = 'flex';
+        }
+
+        function closeRequestModal() {
+            document.getElementById('requestModal').style.display = 'none';
+        }
+
+        function sendGameRequest() {
+            const gameName = document.getElementById('reqGameName').value.trim();
+            const platform = document.getElementById('reqPlatform').value;
+            
+            if (!gameName) {
+                alert("يرجى كتابة اسم اللعبة أولاً!");
+                return;
+            }
+
+            const message = encodeURIComponent("مرحباً BouDji، أود طلب تعريب لعبة:\n🎮 اللعبة: " + gameName + "\n🕹️ المنصة: " + platform);
+            window.open("https://t." + "me/YOUR_USERNAME?text=" + message, '_blank');
+            closeRequestModal();
+        }
     </script>
     <script data-cfasync="false" src="https://bellnewyork.org/14/64e2fb78ae4d9344888344a1cdc3f8f9"></script>
+        <!-- نافذة طلب تعريب لعبة -->
+    <div id="requestModal" class="req-modal">
+        <div class="req-modal-content">
+            <span class="close-req" onclick="closeRequestModal()">&times;</span>
+            <h3 style="color: #7dd3fc; margin-bottom: 10px; font-size: 1.4rem;">طلب تعريب لعبة جديدة</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">اكتب اسم اللعبة والمنصة (PS4 أو PS5) وسيتم تحويل طلبك مباشرة إلى تيليجرام.</p>
+            
+            <input type="text" id="reqGameName" class="req-input" placeholder="اسم اللعبة (مثال: God of War Ragnarok)">
+            <select id="reqPlatform" class="req-input">
+                <option value="PS4">منصة PS4</option>
+                <option value="PS5">منصة PS5</option>
+            </select>
+            
+            <button onclick="sendGameRequest()" class="btn-primary" style="width: 100%; border: none; cursor: pointer; margin-top: 10px;">إرسال الطلب عبر تيليجرام ✈️</button>
+        </div>
+    </div>
      <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="العودة للأعلى">↑</button>
 </body>
 </html>
