@@ -685,6 +685,20 @@
                 <div class="hero-details">
                     <div class="translator-badge" id="pTranslator"></div>
                     <h2 id="pTitle"></h2>
+                                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-bottom: 18px;">
+                        <div class="user-rating-box">
+                            <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 8px;">قيّم التعريب:</span>
+                            <div class="stars-interactive" id="interactiveStars">
+                                <span onclick="submitRating(1)" data-val="1">★</span>
+                                <span onclick="submitRating(2)" data-val="2">★</span>
+                                <span onclick="submitRating(3)" data-val="3">★</span>
+                                <span onclick="submitRating(4)" data-val="4">★</span>
+                                <span onclick="submitRating(5)" data-val="5">★</span>
+                            </div>
+                            <span id="ratingSummary" style="font-size: 0.85rem; color: #fbbf24; font-weight: 700; margin-right: 8px;">(جاري التحميل...)</span>
+                        </div>
+                        <button id="shareGameBtn" onclick="shareCurrentGame()" class="share-btn">🔗 مشاركة رابط اللعبة</button>
+                    </div>
                     <p class="hero-desc" id="pDesc"></p>
 
                     <div class="specs-grid">
