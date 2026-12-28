@@ -1508,10 +1508,24 @@
         const itemsPerPage = 12;
         let allRatingsCache = {};
 
-        const VIP_SECRET_CODE = "BOUDJI-GOLD";
-        if (localStorage.getItem('boudji_is_vip') === 'true') {
-            enableVipVisuals();
-        }
+                // أكواد الباقات مع مدة الصلاحية بالأيام (يمكنك تغييرها متى شئت)
+        const VIP_CODES = {
+            "BOUDJI-14": 14, // كود باقة أسبوعين (14 يوماً)
+            "BOUDJI-30": 30  // كود باقة شهر كامل (30 يوماً)
+        };
+
+        // التحقق التلقائي من صلاحية الاشتراك عند فتح الموقع
+        (function checkVipExpiration() {
+            const expiryTime = localStorage.getItem('boudji_vip_expiry');
+            if (expiryTime) {
+                if (Date.now() < parseInt(expiryTime)) {
+                    enableVipVisuals();
+                } else {
+                    localStorage.removeItem('boudji_vip_expiry');
+                    localStorage.removeItem('boudji_is_vip');
+                }
+            }
+        })();
 
         function openVipModal() { document.getElementById('vipModal').style.display = 'flex'; }
         function openFaqModal() { document.getElementById('faqModal').style.display = 'flex'; }
@@ -1523,11 +1537,13 @@
 
         function activateVipTheme() {
             const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
-            if (code === VIP_SECRET_CODE) {
-                localStorage.setItem('boudji_is_vip', 'true');
+            if (VIP_CODES[code]) {
+                const days = VIP_CODES[code];
+                const expiryTimestamp = Date.now() + (days * 24 * 60 * 60 * 1000);
+                localStorage.setItem('boudji_vip_expiry', expiryTimestamp.toString());
                 enableVipVisuals();
                 document.getElementById('vipModal').style.display = 'none';
-                alert("👑 مبروك! تم تفعيل عضوية BouDji VIP والمظهر الذهبي الملكي بنجاح.");
+                alert("👑 مبروك! تم تفعيل عضوية BouDji VIP لمدة " + days + " يوماً بنجاح.");
             } else {
                 alert("❌ كود التفعيل غير صحيح! تواصل معنا عبر تيليجرام للحصول على كود الاشتراك.");
             }
@@ -1540,7 +1556,6 @@
             const vipBtn = document.getElementById('headerVipBtn');
             if (vipBtn) vipBtn.innerText = '👑 مشترك VIP';
         }
-
         function getGameType(game) {
             if (game.type) return game.type;
             if (game.status && (game.status.includes('رسمي') || game.status.includes('كامل'))) return 'الرسمية';
