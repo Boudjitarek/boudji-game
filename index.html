@@ -1508,13 +1508,7 @@
         const itemsPerPage = 12;
         let allRatingsCache = {};
 
-                // أكواد الباقات مع مدة الصلاحية بالأيام (يمكنك تغييرها متى شئت)
-        const VIP_CODES = {
-            "BOUDJI-14": 14, // كود باقة أسبوعين (14 يوماً)
-            "BOUDJI-30": 30  // كود باقة شهر كامل (30 يوماً)
-        };
-
-        // التحقق التلقائي من صلاحية الاشتراك عند فتح الموقع
+                 // التحقق التلقائي من صلاحية الاشتراك عند فتح الموقع
         (function checkVipExpiration() {
             const expiryTime = localStorage.getItem('boudji_vip_expiry');
             if (expiryTime) {
@@ -1522,6 +1516,7 @@
                     enableVipVisuals();
                 } else {
                     localStorage.removeItem('boudji_vip_expiry');
+                    localStorage.removeItem('boudji_vip_owner');
                     localStorage.removeItem('boudji_is_vip');
                 }
             }
@@ -1535,24 +1530,46 @@
             window.open("https://t." + "me/Boudji99?text=" + msg, '_blank');
         }
 
-        function activateVipTheme() {
-            const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
-            if (VIP_CODES[code]) {
-                const days = VIP_CODES[code];
-                const expiryTimestamp = Date.now() + (days * 24 * 60 * 60 * 1000);
-                localStorage.setItem('boudji_vip_expiry', expiryTimestamp.toString());
-                enableVipVisuals();
-                document.getElementById('vipModal').style.display = 'none';
-                alert("👑 مبروك! تم تفعيل عضوية BouDji VIP لمدة " + days + " يوماً بنجاح.");
-            } else {
-                alert("❌ كود التفعيل غير صحيح! تواصل معنا عبر تيليجرام للحصول على كود الاشتراك.");
+        async function activateVipTheme() {
+            const codeInput = document.getElementById('vipCodeInput');
+            const code = codeInput.value.trim().toUpperCase();
+            if (!code) return;
+
+            try {
+                const res = await fetch(FIREBASE_DB_URL + "/vip_codes/" + code + ".json");
+                const codeData = await res.json();
+
+                if (codeData && codeData.days && !codeData.used) {
+                    const days = parseInt(codeData.days);
+                    const expiryTimestamp = Date.now() + (days * 24 * 60 * 60 * 1000);
+                    
+                    // حرق الكود في Firebase حتى لا يتمكن أي شخص آخر من استخدامه
+                    await fetch(FIREBASE_DB_URL + "/vip_codes/" + code + ".json", {
+                        method: 'PATCH',
+                        body: JSON.stringify({ used: true, usedAt: new Date().toISOString() })
+                    });
+
+                    localStorage.setItem('boudji_vip_expiry', expiryTimestamp.toString());
+                    if (codeData.owner) localStorage.setItem('boudji_vip_owner', codeData.owner);
+
+                    enableVipVisuals();
+                    document.getElementById('vipModal').style.display = 'none';
+                    alert("👑 أهلاً بك" + (codeData.owner ? " يا " + codeData.owner : "") + "! تم تفعيل عضوية BouDji VIP لمدة " + days + " يوماً بنجاح.");
+                } else if (codeData && codeData.used) {
+                    alert("⚠️ عذراً، هذا الكود تم استخدامه مسبقاً ولا يمكن مشاركته!");
+                } else {
+                    alert("❌ كود التفعيل غير صحيح! تواصل معنا عبر تيليجرام للحصول على كود الاشتراك.");
+                }
+            } catch (e) {
+                alert("حدث خطأ في الاتصال، حاول مرة أخرى.");
             }
         }
 
         function enableVipVisuals() {
             document.body.classList.add('vip-mode');
+            const owner = localStorage.getItem('boudji_vip_owner');
             const logoEl = document.querySelector('.logo-area h1');
-            if (logoEl) logoEl.innerText = 'BouDji VIP 👑';
+            if (logoEl) logoEl.innerText = owner ? ('BouDji VIP 👑 | ' + owner) : 'BouDji VIP 👑';
             const vipBtn = document.getElementById('headerVipBtn');
             if (vipBtn) vipBtn.innerText = '👑 مشترك VIP';
         }
