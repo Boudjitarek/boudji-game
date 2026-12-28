@@ -970,6 +970,28 @@
         body.vip-mode .card-translator {
             color: #fbbf24 !important;
         }
+                /* === إصلاح التمرير في النوافذ المنبثقة على الهاتف وإظهار خانة الكود بوضوح === */
+        .req-modal {
+            align-items: flex-start !important;
+            overflow-y: auto !important;
+            padding: 30px 15px !important;
+        }
+        .req-modal-content {
+            max-height: none !important;
+            margin: auto !important;
+        }
+        @media (max-width: 600px) {
+            #vipModal .vip-card div[style*="background: #fbbf24"] {
+                align-self: center !important;
+                padding: 3px 14px !important;
+            }
+            #vipModal div[style*="max-width: 380px"] {
+                flex-direction: column !important;
+            }
+            #vipModal div[style*="max-width: 380px"] button {
+                width: 100% !important;
+            }
+        }
     </style>
 </head>
 <body>
