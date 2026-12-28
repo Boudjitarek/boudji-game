@@ -7,6 +7,10 @@
     <meta name="google-site-verification" content="j4EkPDQt0T59TPPIpbYw8HtI3UwuGdvaluJJNwjgLzM" />
     <meta name="description" content="موقع BouDji Games Ar لتحميل تعريبات ألعاب بلايستيشن 4 (PS4) مجاناً بروابط مباشرة مع أرقام CUSA.">
 <meta name="keywords" content="تعريب العاب PS4, تحميل تعريبات بلايستيشن 4, BouDji Games Ar, تعريب Styx, تعريب Uncharted PS4">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <meta property="og:title" content="BouDji Games Ar | مكتبة تعريبات بلايستيشن">
+    <meta property="og:image" content="https://github.io">
     <style>
         :root {
             --ps-blue: #0070d1;
@@ -655,6 +659,34 @@
                 .new-badge {
             top: 42px !important;
             left: 10px !important;
+                            /* أزرار VIP والأسئلة ولوحة الفلترة والصفحات */
+        .vip-btn { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #090e21; border: none; padding: 8px 16px; border-radius: 25px; font-weight: 900; font-size: 0.9rem; cursor: pointer; box-shadow: 0 0 15px rgba(251, 191, 36, 0.4); transition: 0.3s; }
+        .vip-btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(251, 191, 36, 0.7); }
+        .faq-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #e2e8f0; padding: 8px 15px; border-radius: 25px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.3s; }
+        .faq-btn:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+        .advanced-filters { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 14px; }
+        .filter-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
+        .type-btn { background: rgba(16, 25, 53, 0.65); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.12); padding: 7px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; gap: 6px; }
+        .type-btn:hover, .type-btn.active { background: rgba(0, 162, 255, 0.2); border-color: var(--ps-blue-glow); color: #ffffff; }
+        .sort-select { background: #101935; color: #7dd3fc; border: 1px solid rgba(0, 162, 255, 0.35); padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; outline: none; cursor: pointer; }
+        .card-translator { font-size: 0.78rem; color: #38bdf8; margin-bottom: 4px; font-weight: 600; }
+        .pagination-bar { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 35px 0 15px; flex-wrap: wrap; }
+        .page-btn { background: rgba(16, 25, 53, 0.85); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.15); padding: 8px 15px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .page-btn:hover:not(:disabled) { border-color: var(--ps-blue-glow); color: #fff; }
+        .page-btn.active { background: var(--ps-blue); color: #fff; border-color: var(--ps-blue-glow); box-shadow: 0 0 15px rgba(0, 112, 209, 0.5); }
+        .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .vip-card { background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 16px; padding: 20px; text-align: center; }
+        .vip-card.popular { border: 2px solid #fbbf24; background: linear-gradient(145deg, rgba(251, 191, 36, 0.12), rgba(0, 0, 0, 0.5)); }
+        .vip-list { list-style: none; text-align: right; color: #cbd5e1; font-size: 0.85rem; margin: 15px 0; line-height: 1.8; }
+        .vip-sub-btn { display: block; background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #000; text-decoration: none; padding: 10px; border-radius: 12px; font-weight: 900; font-size: 0.9rem; cursor: pointer; border: none; width: 100%; }
+        .faq-item { background: rgba(0, 0, 0, 0.35); padding: 12px 15px; border-radius: 12px; margin-bottom: 10px; border-right: 3px solid var(--ps-blue-glow); }
+        .faq-item strong { color: #7dd3fc; display: block; margin-bottom: 4px; font-size: 0.95rem; }
+        .faq-item p { color: #cbd5e1; font-size: 0.85rem; line-height: 1.6; }
+        body.vip-mode { --bg-dark: #0a0907; --ps-blue: #d97706; --ps-blue-glow: #fbbf24; background: radial-gradient(circle at top, #1f190d 0%, #090806 100%) !important; }
+        body.vip-mode header { border-bottom-color: rgba(251, 191, 36, 0.4) !important; }
+        body.vip-mode .logo-area h1 { background: linear-gradient(90deg, #fff, #fbbf24) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
+        body.vip-mode .game-card { border-color: rgba(251, 191, 36, 0.35) !important; background: #14120e !important; }
+        body.vip-mode .filter-btn.active, body.vip-mode .page-btn.active { background: linear-gradient(90deg, #d97706, #fbbf24) !important; color: #000 !important; border-color: #fbbf24 !important; }
         }
     </style>
 </head>
@@ -662,13 +694,16 @@
 
     <div class="main-wrapper">
         <header>
-            <div class="logo-area" onclick="showHome()">
+            <div class="logo-area" onclick="showHome()">            
+            <img src="logo.png" alt="BouDji Logo" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ps-blue-glow); object-fit: cover; box-shadow: 0 0 12px rgba(0, 162, 255, 0.4);">
                 <span class="ps-badge">PS4</span>
                 <span class="ps-badge" style="background: #ffffff; color: #060b19; box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);">PS5</span>
                 <h1>BouDji Games Ar</h1>
             </div>
                     <div class="social-header">
             <button onclick="openRequestModal()" class="request-btn">🎮 اطلب تعريب لعبة</button>
+            <button onclick="openVipModal()" class="vip-btn" id="headerVipBtn">👑 VIP</button>
+            <button onclick="openFaqModal()" class="faq-btn">❓ الأسئلة</button>
             <a href="https://youtube.com/@boudji3608?si=5AzdAmy_NhBY56IR" target="_blank" class="social-icon yt-icon" title="قناتنا على يوتيوب">يوتيوب</a>
             <a href="https://t.me/BouDji_games_ar" target="_blank" class="telegram-btn">تيليجرام</a>
         </div>
@@ -681,16 +716,27 @@
         <div id="homeView">
             <div class="controls">
                 <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم اللعبة أو رقم CUSA...">
-                <div class="filter-buttons">
-                <button class="filter-btn active" onclick="setFilter('all', this)">الكل <span class="count-badge" id="count-all">0</span></button>
-                <button class="filter-btn" onclick="setFilter('PS4', this)">ألعاب PS4 <span class="count-badge" id="count-ps4">0</span></button>
-                <button class="filter-btn" onclick="setFilter('PS5', this)">ألعاب PS5 <span class="count-badge" id="count-ps5">0</span></button>
-                <button class="filter-btn" onclick="setFilter('تعريب كامل', this)">تعريب كامل <span class="count-badge" id="count-full">0</span></button>
-                <button class="filter-btn" onclick="setFilter('قوائم وحوارات', this)">قوائم وحوارات <span class="count-badge" id="count-sub">0</span></button>
-                <button class="filter-btn" onclick="setFilter('favorites', this)">المفضلة ❤️ <span class="count-badge" id="count-fav">0</span></button>
-            </div>
+                                <div class="advanced-filters">
+                    <div class="filter-row">
+                        <button class="filter-btn active" onclick="setPlatformFilter('all', this)">الكل <span class="count-badge" id="count-all">0</span></button>
+                        <button class="filter-btn" onclick="setPlatformFilter('PS4', this)">PS4 <span class="count-badge" id="count-ps4">0</span></button>
+                        <button class="filter-btn" onclick="setPlatformFilter('PS5', this)">PS5 <span class="count-badge" id="count-ps5">0</span></button>
+                        <button class="filter-btn" onclick="setPlatformFilter('favorites', this)">المفضلة ❤️ <span class="count-badge" id="count-fav">0</span></button>
+                        <select id="sortSelect" class="sort-select" onchange="applyFilters()">
+                            <option value="newest">🕒 الأحدث</option>
+                            <option value="rating">⭐ الأعلى تقييماً</option>
+                        </select>
+                    </div>
+                    <div class="filter-row">
+                        <button class="type-btn active" onclick="setTypeFilter('all', this)">كل الترجمات</button>
+                        <button class="type-btn" onclick="setTypeFilter('بشرية', this)">👤 بشرية <span class="count-badge" id="count-human">0</span></button>
+                        <button class="type-btn" onclick="setTypeFilter('آلية', this)">🤖 آلية <span class="count-badge" id="count-ai">0</span></button>
+                        <button class="type-btn" onclick="setTypeFilter('الرسمية', this)">🏢 الرسمية <span class="count-badge" id="count-official">0</span></button>
+                    </div>
+                </div>
             </div>
             <main class="games-grid" id="gamesGrid"></main>
+            <div id="paginationControls" class="pagination-bar"></div>
         </div>
 
         <div id="gamePage">
@@ -1153,51 +1199,135 @@
             setTimeout(() => { btn.innerText = "🔗 مشاركة رابط اللعبة"; }, 2500);
         }
 
+        let currentPlatform = 'all';
+        let currentType = 'all';
+        let currentPage = 1;
+        const itemsPerPage = 12;
+        let allRatingsCache = {};
+
+        const VIP_SECRET_CODE = "BOUDJI-GOLD";
+        if (localStorage.getItem('boudji_is_vip') === 'true') {
+            enableVipVisuals();
+        }
+
+        function openVipModal() { document.getElementById('vipModal').style.display = 'flex'; }
+        function openFaqModal() { document.getElementById('faqModal').style.display = 'flex'; }
+
+        function subscribeVip(planName) {
+            const msg = encodeURIComponent("مرحباً BouDji، أريد الاشتراك في عضوية VIP (" + planName + "). ما هي طرق الدفع المتاحة؟");
+            window.open("https://t." + "me/Boudji99?text=" + msg, '_blank');
+        }
+
+        function activateVipTheme() {
+            const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
+            if (code === VIP_SECRET_CODE) {
+                localStorage.setItem('boudji_is_vip', 'true');
+                enableVipVisuals();
+                document.getElementById('vipModal').style.display = 'none';
+                alert("👑 مبروك! تم تفعيل عضوية BouDji VIP والمظهر الذهبي الملكي بنجاح.");
+            } else {
+                alert("❌ كود التفعيل غير صحيح! تواصل معنا عبر تيليجرام للحصول على كود الاشتراك.");
+            }
+        }
+
+        function enableVipVisuals() {
+            document.body.classList.add('vip-mode');
+            const logoEl = document.querySelector('.logo-area h1');
+            if (logoEl) logoEl.innerText = 'BouDji VIP 👑';
+            const vipBtn = document.getElementById('headerVipBtn');
+            if (vipBtn) vipBtn.innerText = '👑 مشترك VIP';
+        }
+
+        function getGameType(game) {
+            if (game.type) return game.type;
+            if (game.status && (game.status.includes('رسمي') || game.status.includes('كامل'))) return 'الرسمية';
+            return 'بشرية';
+        }
+
         function updateCounters() {
             document.getElementById('count-all').innerText = gamesList.length;
             document.getElementById('count-ps4').innerText = gamesList.filter(g => g.platform.toUpperCase() === 'PS4').length;
             document.getElementById('count-ps5').innerText = gamesList.filter(g => g.platform.toUpperCase() === 'PS5').length;
-            document.getElementById('count-full').innerText = gamesList.filter(g => g.status.includes('تعريب كامل')).length;
-            document.getElementById('count-sub').innerText = gamesList.filter(g => g.status.includes('قوائم وحوارات')).length;
             document.getElementById('count-fav').innerText = favorites.length;
+            document.getElementById('count-human').innerText = gamesList.filter(g => getGameType(g) === 'بشرية').length;
+            document.getElementById('count-ai').innerText = gamesList.filter(g => getGameType(g) === 'آلية').length;
+            document.getElementById('count-official').innerText = gamesList.filter(g => getGameType(g) === 'الرسمية').length;
         }
 
         function renderGames(games) {
             grid.innerHTML = '';
+            const paginationEl = document.getElementById('paginationControls');
+            paginationEl.innerHTML = '';
+
             if (games.length === 0) {
                 grid.innerHTML = `
                     <div class="empty-state">
-                        <h3 style="color: #7dd3fc; margin-bottom: 10px;">لا توجد ألعاب في هذا القسم حالياً</h3>
-                        <p style="color: var(--text-muted); margin-bottom: 20px;">جرب البحث باسم آخر أو استعرض جميع التعريبات المتوفرة.</p>
+                        <h3 style="color: #7dd3fc; margin-bottom: 10px;">لا توجد ألعاب مطابقة لخيارات البحث</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">جرب تغيير الفلتر أو البحث باسم آخر.</p>
                         <button class="filter-btn active" onclick="resetAll()">عرض جميع الألعاب</button>
                     </div>
                 `;
                 return;
             }
 
-            games.forEach((game, index) => {
-                const isNew = (index === 0 || index === 1) && currentFilter === 'all' && searchInput.value === '';
+            const totalPages = Math.ceil(games.length / itemsPerPage);
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIdx = (currentPage - 1) * itemsPerPage;
+            const pageGames = games.slice(startIdx, startIdx + itemsPerPage);
+
+            pageGames.forEach((game, index) => {
+                const isNew = (currentPage === 1 && (index === 0 || index === 1)) && currentPlatform === 'all' && currentType === 'all' && searchInput.value === '';
                 const isPs5 = game.platform.toUpperCase() === 'PS5';
                 const isFav = favorites.includes(game.cusa);
+                const gType = getGameType(game);
+                const cachedRate = allRatingsCache[game.cusa];
+                const rateText = (cachedRate && cachedRate.count > 0) ? "★ " + (cachedRate.total / cachedRate.count).toFixed(1) : "★ --";
+
                 const card = document.createElement('div');
                 card.className = 'game-card';
                 card.innerHTML = `
                     <div class="card-img-wrapper">
                         <span class="platform-tag ${isPs5 ? 'ps5-badge-card' : ''}">${game.platform}</span>
+                        <span class="card-rating-badge" id="card-rate-${game.cusa}">${rateText}</span>
                         ${isNew ? '<span class="new-badge">جديد</span>' : ''}
-                        <span class="status-tag">${game.status}</span>
+                        <span class="status-tag">${gType === 'الرسمية' ? '🏢 الرسمية' : (gType === 'آلية' ? '🤖 آلية' : '👤 بشرية')}</span>
                         <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite(event, '${game.cusa}')" title="إضافة للمفضلة">♥</button>
-                        <span class="card-rating-badge" id="card-rate-${game.cusa}">★ --</span>
                         <img src="${game.image || fallbackSvg}" alt="${game.title}" onerror="this.src=fallbackSvg">
                     </div>
                     <div class="card-info">
                         <div class="card-title" title="${game.title}">${game.title}</div>
+                        <div class="card-translator">المعرّب: ${game.translator || 'BouDji'}</div>
                         <div class="card-cusa">${game.cusa} • ${game.size}</div>
                     </div>
                 `;
                 card.onclick = () => openGamePage(game);
                 grid.appendChild(card);
             });
+
+            if (totalPages > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'page-btn';
+                prevBtn.innerText = 'السابق';
+                prevBtn.disabled = currentPage === 1;
+                prevBtn.onclick = () => { currentPage--; renderGames(games); window.scrollTo({ top: 200, behavior: 'smooth' }); };
+                paginationEl.appendChild(prevBtn);
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const pBtn = document.createElement('button');
+                    pBtn.className = 'page-btn' + (i === currentPage ? ' active' : '');
+                    pBtn.innerText = i;
+                    pBtn.onclick = () => { currentPage = i; renderGames(games); window.scrollTo({ top: 200, behavior: 'smooth' }); };
+                    paginationEl.appendChild(pBtn);
+                }
+
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'page-btn';
+                nextBtn.innerText = 'التالي';
+                nextBtn.disabled = currentPage === totalPages;
+                nextBtn.onclick = () => { currentPage++; renderGames(games); window.scrollTo({ top: 200, behavior: 'smooth' }); };
+                paginationEl.appendChild(nextBtn);
+            }
         }
 
         function openGamePage(game) {
@@ -1266,56 +1396,63 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function showHome() {
-            gamePage.style.display = 'none';
-            homeView.style.display = 'block';
-            document.getElementById('pYoutube').src = "";
-            window.history.replaceState({}, '', window.location.pathname);
-        }
-        function copyPassword() {
-            const passText = document.getElementById('pPassword').innerText;
-            navigator.clipboard.writeText(passText);
-            const btn = document.getElementById('copyPassBtn');
-            btn.innerText = "تم النسخ ✓";
-            btn.style.background = "#10b981";
-            btn.style.borderColor = "#10b981";
-            btn.style.color = "#fff";
-            setTimeout(() => {
-                btn.innerText = "نسخ";
-                btn.style.background = "rgba(245, 158, 11, 0.2)";
-                btn.style.borderColor = "#f59e0b";
-                btn.style.color = "#fbbf24";
-            }, 2000);
+                function setPlatformFilter(val, btn) {
+            currentPlatform = val;
+            currentPage = 1;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilters();
         }
 
-        function setFilter(filterValue, btnElement) {
-            currentFilter = filterValue;
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
+        function setTypeFilter(val, btn) {
+            currentType = val;
+            currentPage = 1;
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
             applyFilters();
         }
 
         function resetAll() {
             searchInput.value = '';
-            const allBtn = document.querySelector('.filter-btn');
-            setFilter('all', allBtn);
-        }
-        
-        function applyFilters() {
-            const term = searchInput.value.toLowerCase();
-            const filtered = gamesList.filter(g => {
-                const matchesSearch = g.title.toLowerCase().includes(term) || g.cusa.toLowerCase().includes(term);
-                if (currentFilter === 'all') return matchesSearch;
-                 if (currentFilter === 'favorites') return matchesSearch && favorites.includes(g.cusa);
-                if (currentFilter === 'PS4' || currentFilter === 'PS5') {
-                    return matchesSearch && g.platform.toUpperCase() === currentFilter;
-                }
-                return matchesSearch && g.status.includes(currentFilter);
-            });
-            renderGames(filtered);
-                        loadAllCardRatings();
+            currentPlatform = 'all';
+            currentType = 'all';
+            currentPage = 1;
+            document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+            document.querySelectorAll('.type-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+            applyFilters();
         }
 
+        function applyFilters() {
+            const term = searchInput.value.toLowerCase();
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = gamesList.filter(g => {
+                const matchesSearch = g.title.toLowerCase().includes(term) || g.cusa.toLowerCase().includes(term);
+                let matchesPlatform = true;
+                if (currentPlatform === 'PS4' || currentPlatform === 'PS5') {
+                    matchesPlatform = g.platform.toUpperCase() === currentPlatform;
+                } else if (currentPlatform === 'favorites') {
+                    matchesPlatform = favorites.includes(g.cusa);
+                }
+
+                let matchesType = true;
+                if (currentType !== 'all') {
+                    matchesType = getGameType(g) === currentType;
+                }
+
+                return matchesSearch && matchesPlatform && matchesType;
+            });
+
+            if (sortBy === 'rating') {
+                filtered.sort((a, b) => {
+                    const rateA = allRatingsCache[a.cusa] ? (allRatingsCache[a.cusa].total / allRatingsCache[a.cusa].count) : 0;
+                    const rateB = allRatingsCache[b.cusa] ? (allRatingsCache[b.cusa].total / allRatingsCache[b.cusa].count) : 0;
+                    return rateB - rateA;
+                });
+            }
+
+            renderGames(filtered);
+        }
         window.onscroll = function() {
             const scrollBtn = document.getElementById('scrollTopBtn');
             if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
@@ -1393,5 +1530,65 @@
         </div>
     </div>
      <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="العودة للأعلى">↑</button>
+        <!-- نافذة باقات VIP الذهبية -->
+    <div id="vipModal" class="req-modal">
+        <div class="req-modal-content" style="max-width: 650px;">
+            <span class="close-req" onclick="document.getElementById('vipModal').style.display='none'">&times;</span>
+            <h3 style="color: #fbbf24; text-align: center; font-size: 1.5rem; margin-bottom: 5px;">👑 عضوية BouDji VIP</h3>
+            <p style="color: var(--text-muted); text-align: center; font-size: 0.9rem; margin-bottom: 20px;">احصل على التعريبات الحصرية فور صدورها وروابط تحميل مباشرة بدون إعلانات!</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px;">
+                <div class="vip-card">
+                    <div style="color: #fbbf24; font-weight: 800;">باقة أسبوعين</div>
+                    <div style="font-size: 2rem; font-weight: 900; color: #fff; margin: 10px 0;">$4.99</div>
+                    <ul class="vip-list">
+                        <li>✓ الوصول المبكر للتعريبات الجديدة</li>
+                        <li>✓ روابط تحميل مباشرة سريعة</li>
+                        <li>✓ بدون إعلانات أو انتظار</li>
+                    </ul>
+                    <button onclick="subscribeVip('باقة أسبوعين - $4.99')" class="vip-sub-btn">اشترك الآن عبر تيليجرام</button>
+                </div>
+                <div class="vip-card popular">
+                    <div style="background: #fbbf24; color: #000; display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 900; margin-bottom: 5px;">الأكثر طلباً 🔥</div>
+                    <div style="color: #fbbf24; font-weight: 800;">باقة شهر كامل</div>
+                    <div style="font-size: 2rem; font-weight: 900; color: #fff; margin: 10px 0;">$7.99</div>
+                    <ul class="vip-list">
+                        <li>✓ جميع مزايا باقة الأسبوعين</li>
+                        <li>✓ أولوية في طلب تعريب لعبتك</li>
+                        <li>✓ مظهر VIP الذهبي الخاص في الموقع</li>
+                    </ul>
+                    <button onclick="subscribeVip('باقة شهر كامل - $7.99')" class="vip-sub-btn">اشترك الآن عبر تيليجرام</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(251, 191, 36, 0.25); text-align: center;">
+                <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 8px;">🔑 هل قمت بالاشتراك؟ أدخل كود VIP لتفعيل المظهر الذهبي الخاص:</p>
+                <div style="display: flex; gap: 8px; justify-content: center; max-width: 380px; margin: 0 auto;">
+                    <input type="text" id="vipCodeInput" class="req-input" placeholder="أدخل كود التفعيل..." style="margin-bottom: 0; text-align: center;">
+                    <button onclick="activateVipTheme()" class="vip-btn" style="white-space: nowrap;">تفعيل</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الأسئلة الشائعة -->
+    <div id="faqModal" class="req-modal">
+        <div class="req-modal-content" style="max-width: 550px;">
+            <span class="close-req" onclick="document.getElementById('faqModal').style.display='none'">&times;</span>
+            <h3 style="color: #7dd3fc; margin-bottom: 15px; font-size: 1.35rem;">❓ طريقة التثبيت والأسئلة الشائعة</h3>
+            <div class="faq-item">
+                <strong>1. كيف أتأكد أن التعريب سيعمل على لعبتي؟</strong>
+                <p>يجب أن يتطابق رمز اللعبة (مثل CUSA02320) ورقم التحديث المذكور في صفحة اللعبة مع النسخة المثبتة على جهازك.</p>
+            </div>
+            <div class="faq-item">
+                <strong>2. ما الفرق بين التعريبات الرسمية والبشرية والآلية؟</strong>
+                <p><b>الرسمية:</b> صادرة من الشركة المطورة.<br><b>البشرية:</b> تعريب يدوي احترافي.<br><b>الآلية:</b> ترجمة سريعة بالذكاء الاصطناعي.</p>
+            </div>
+            <div class="faq-item">
+                <strong>3. ماذا أفعل إذا كان رابط التحميل لا يعمل؟</strong>
+                <p>تواصل معنا مباشرة عبر زر "اطلب تعريب لعبة" أو حسابنا في تيليجرام وسنقوم بتجديد الرابط فوراً.</p>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
