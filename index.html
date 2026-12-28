@@ -1507,7 +1507,7 @@
         let currentPage = 1;
         const itemsPerPage = 12;
         let allRatingsCache = {};
-
+const FIREBASE_DB_URL = "https://boudji-games-default-rtdb." + "firebaseio.com";
                  // التحقق التلقائي من صلاحية الاشتراك عند فتح الموقع
         (function checkVipExpiration() {
             const expiryTime = localStorage.getItem('boudji_vip_expiry');
